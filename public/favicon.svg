@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Background -->
+  <rect width="64" height="64" rx="14" fill="#061917"/>
+  <!-- Outer ring -->
+  <circle cx="32" cy="32" r="26" stroke="#d97706" stroke-width="2" fill="none" opacity="0.5"/>
+  <!-- Compass body -->
+  <circle cx="32" cy="32" r="18" fill="#0f514c"/>
+  <circle cx="32" cy="32" r="18" stroke="#1d8a81" stroke-width="1.5" fill="none"/>
+  <!-- N arrow (amber) -->
+  <polygon points="32,14 29,32 32,30 35,32" fill="#f59e0b"/>
+  <!-- S arrow (teal) -->
+  <polygon points="32,50 35,32 32,34 29,32" fill="#34d399" opacity="0.8"/>
+  <!-- Center dot -->
+  <circle cx="32" cy="32" r="3" fill="#fbbf24"/>
+  <!-- Shield checkmark (small, bottom-right corner) -->
+  <circle cx="50" cy="50" r="9" fill="#061917"/>
+  <circle cx="50" cy="50" r="8" fill="#059669"/>
+  <polyline points="46,50 49,53 54,47" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

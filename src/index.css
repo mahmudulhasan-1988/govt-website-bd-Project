@@ -1,0 +1,804 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════════════ */
+:root {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+
+  /* Dark mode defaults */
+  --bg-primary:      #061917;
+  --bg-secondary:    #041210;
+  --bg-card:         rgba(18, 53, 49, 0.6);
+  --bg-panel:        rgba(15, 60, 55, 0.45);
+  --bg-nav:          rgba(6, 25, 23, 0.85);
+  --bg-ticker:       rgba(6, 25, 23, 0.9);
+  --bg-input:        rgba(6, 25, 23, 0.8);
+
+  --text-primary:    #f0fdfa;
+  --text-secondary:  rgba(167, 243, 208, 0.8);   /* emerald-200/80 */
+  --text-muted:      rgba(167, 243, 208, 0.6);   /* emerald-200/60 */
+  --text-heading:    #f8fafc;                      /* slate-50 */
+
+  --border-card:     rgba(255, 255, 255, 0.08);
+  --border-subtle:   rgba(16, 185, 129, 0.15);   /* emerald-500/15 */
+  --border-amber:    rgba(245, 158, 11, 0.3);
+
+  --accent-amber:    #fbbf24;   /* amber-400 */
+  --accent-emerald:  #34d399;   /* emerald-400 */
+  --accent-gold:     #d97706;   /* amber-600 */
+
+  --shadow-card:     0 10px 30px -5px rgba(0, 0, 0, 0.3);
+  --shadow-panel:    0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-nav:      none;
+}
+
+html.light-mode {
+  --bg-primary:      #f0fdf8;
+  --bg-secondary:    #e8f5f0;
+  --bg-card:         #ffffff;
+  --bg-panel:        rgba(255, 255, 255, 0.97);
+  --bg-nav:          rgba(255, 255, 255, 0.97);
+  --bg-ticker:       #e6f4ef;
+  --bg-input:        #ffffff;
+
+  --text-primary:    #0d2b22;
+  --text-secondary:  #1a4a3a;
+  --text-muted:      #3d7a67;
+  --text-heading:    #0d1f1a;
+
+  --border-card:     rgba(13, 43, 34, 0.1);
+  --border-subtle:   rgba(16, 185, 129, 0.25);
+  --border-amber:    rgba(180, 83, 9, 0.35);
+
+  --accent-amber:    #b45309;   /* amber-700 — darker for light bg */
+  --accent-emerald:  #047857;   /* emerald-700 — darker for light bg */
+  --accent-gold:     #92400e;   /* amber-800 */
+
+  --shadow-card:     0 4px 24px -4px rgba(13, 43, 34, 0.12);
+  --shadow-panel:    0 8px 40px -8px rgba(13, 43, 34, 0.15);
+  --shadow-nav:      0 2px 20px rgba(13, 43, 34, 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GLOBAL RESETS & BASE
+═══════════════════════════════════════════════════════════ */
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  color-scheme: dark light;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TYPOGRAPHY HELPERS
+═══════════════════════════════════════════════════════════ */
+.font-serif-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GRADIENT UTILITIES
+═══════════════════════════════════════════════════════════ */
+.bg-gradient-emerald {
+  background: linear-gradient(135deg, #0b3834 0%, #061917 100%);
+}
+
+.bg-gradient-hero-overlay {
+  background: linear-gradient(180deg, rgba(6, 25, 23, 0.4) 0%, rgba(6, 25, 23, 0.85) 75%, #061917 100%);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 50%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GLASSMORPHISM — DARK MODE BASE
+═══════════════════════════════════════════════════════════ */
+.glass-panel {
+  background: var(--bg-panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-panel);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(22, 68, 63, 0.75);
+  border-color: rgba(251, 191, 36, 0.3);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px 2px rgba(217, 119, 6, 0.15);
+}
+
+.glass-nav {
+  background: var(--bg-nav);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-card);
+  box-shadow: var(--shadow-nav);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ☀️ LIGHT MODE — COMPREHENSIVE OVERRIDES
+═══════════════════════════════════════════════════════════ */
+
+/* ── Backgrounds & Sections ── */
+html.light-mode body,
+html.light-mode #root {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+html.light-mode section,
+html.light-mode main > div {
+  background-color: transparent;
+}
+
+/* Override hardcoded dark bg colors on sections */
+html.light-mode section[class*="bg-\["],
+html.light-mode div[class*="bg-\[#061917\]"],
+html.light-mode div[class*="bg-\[#041210\]"] {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* Alternating section backgrounds for visual hierarchy */
+html.light-mode section:nth-child(odd) {
+  background-color: var(--bg-primary) !important;
+}
+
+html.light-mode section:nth-child(even) {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* ── Glass Components ── */
+html.light-mode .glass-card {
+  background: #ffffff;
+  border: 1px solid rgba(16, 185, 129, 0.18);
+  box-shadow: 0 2px 16px -2px rgba(13, 43, 34, 0.08), 0 0 0 1px rgba(16, 185, 129, 0.06);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html.light-mode .glass-card:hover {
+  background: #ffffff;
+  border-color: rgba(180, 83, 9, 0.4);
+  box-shadow: 0 12px 40px -8px rgba(13, 43, 34, 0.18), 0 0 0 1.5px rgba(180, 83, 9, 0.25);
+  transform: translateY(-4px);
+}
+
+html.light-mode .glass-panel {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  box-shadow: 0 8px 40px -8px rgba(13, 43, 34, 0.12);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html.light-mode .glass-nav {
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+  box-shadow: 0 2px 24px rgba(13, 43, 34, 0.07);
+}
+
+/* ── Typography — Global ── */
+/* All headings */
+html.light-mode h1,
+html.light-mode h2,
+html.light-mode h3,
+html.light-mode h4,
+html.light-mode h5,
+html.light-mode h6 {
+  color: var(--text-heading) !important;
+  -webkit-text-fill-color: var(--text-heading) !important;
+}
+
+/* Hero banner headings must stay white (over dark image overlay) */
+html.light-mode .hero-banner h1,
+html.light-mode .hero-banner h2,
+html.light-mode .hero-banner h3 {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+/* Gradient text — keep gradient in headings that use it, but darken */
+html.light-mode h1.text-gradient-gold,
+html.light-mode h2.text-gradient-gold,
+html.light-mode h3.text-gradient-gold {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light-mode h1.text-gradient-emerald,
+html.light-mode h2.text-gradient-emerald,
+html.light-mode h3.text-gradient-emerald {
+  background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* paragraph / body text */
+html.light-mode p,
+html.light-mode span:not(.hero-banner span):not([class*="text-amber"]):not([class*="text-rose"]):not([class*="text-sky"]):not([class*="badge"]):not([class*="btn"]),
+html.light-mode li,
+html.light-mode label {
+  color: var(--text-secondary);
+}
+
+/* ── Tailwind Color Overrides ── */
+
+/* text-white → dark heading */
+html.light-mode *:not(.hero-banner):not(.hero-banner *) .text-white,
+html.light-mode *:not(.hero-banner) > .text-white {
+  color: var(--text-heading) !important;
+}
+
+/* Force text-white on non-hero elements */
+html.light-mode .text-white:not(.hero-banner .text-white):not(.hero-banner *) {
+  color: var(--text-heading) !important;
+}
+
+/* text-slate-50, text-slate-100 → deep slate */
+html.light-mode .text-slate-50,
+html.light-mode .text-slate-100 {
+  color: #0d2b22 !important;
+}
+
+html.light-mode .text-slate-200,
+html.light-mode .text-slate-300 {
+  color: #1a4a3a !important;
+}
+
+html.light-mode .text-slate-400 {
+  color: #3d7a67 !important;
+}
+
+/* Emerald text — darken for light bg readability */
+html.light-mode .text-emerald-100,
+html.light-mode [class*="text-emerald-100"] {
+  color: #1a4a3a !important;
+}
+
+html.light-mode .text-emerald-200,
+html.light-mode [class*="text-emerald-200"] {
+  color: #1a5c4a !important;
+}
+
+html.light-mode .text-emerald-300 {
+  color: #065f46 !important;
+}
+
+html.light-mode .text-emerald-400,
+html.light-mode .text-emerald-500 {
+  color: #047857 !important;
+}
+
+/* Keep amber text, just darken slightly */
+html.light-mode .text-amber-300 {
+  color: #b45309 !important;
+}
+
+html.light-mode .text-amber-400 {
+  color: #92400e !important;
+}
+
+html.light-mode .text-amber-500,
+html.light-mode .text-amber-600 {
+  color: #78350f !important;
+}
+
+/* ── Section Badge Pills ── */
+html.light-mode span[class*="bg-amber-500\/10"],
+html.light-mode span[class*="bg-amber-500\/20"] {
+  background-color: rgba(180, 83, 9, 0.12) !important;
+  border-color: rgba(180, 83, 9, 0.3) !important;
+  color: #78350f !important;
+}
+
+/* ── Backgrounds — Dark emerald → light ── */
+html.light-mode [class*="bg-emerald-950"],
+html.light-mode [class*="bg-emerald-900"] {
+  background-color: #e6f4ef !important;
+  color: var(--text-primary) !important;
+}
+
+html.light-mode [class*="bg-\[#061917\]"],
+html.light-mode [class*="bg-\[#041210\]"] {
+  background-color: var(--bg-secondary) !important;
+}
+
+/* ── Navigation bar links & icons ── */
+html.light-mode nav a,
+html.light-mode nav button:not([class*="bg-amber"]):not([class*="bg-gradient"]) {
+  color: #0d2b22 !important;
+}
+
+html.light-mode nav a:hover,
+html.light-mode nav button:hover {
+  color: #78350f !important;
+}
+
+/* Nav pill bg (the rounded pill container) */
+html.light-mode nav[aria-label="Main navigation"] {
+  background: rgba(230, 244, 239, 0.9) !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Active nav tab */
+html.light-mode nav[aria-label="Main navigation"] .bg-emerald-900\/80 {
+  background: rgba(6, 95, 70, 0.12) !important;
+}
+
+/* Utilities cluster in navbar */
+html.light-mode .glass-nav [class*="bg-emerald-950\/40"] {
+  background: rgba(230, 244, 239, 0.8) !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Brand text in nav */
+html.light-mode .glass-nav span.text-white,
+html.light-mode .glass-nav .text-white {
+  color: #0d2b22 !important;
+}
+
+html.light-mode .glass-nav .text-emerald-200\/70 {
+  color: #3d7a67 !important;
+}
+
+/* Login/Register buttons in nav (non-amber) */
+html.light-mode [class*="bg-emerald-950\/60"],
+html.light-mode [class*="bg-emerald-950\/70"] {
+  background-color: rgba(230, 244, 239, 0.9) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+  color: #0d2b22 !important;
+}
+
+/* ── Hero Banner — MUST stay dark/image ── */
+html.light-mode .hero-banner {
+  /* Keep the dark overlay, don't touch it */
+}
+
+html.light-mode .hero-banner *:not(img):not([class*="bg-amber"]):not([class*="bg-gradient"]) {
+  /* Inherits from the hero banner dark overlay — text stays white */
+}
+
+/* ── SectionHeading component ── */
+html.light-mode .flex.flex-col h2 {
+  color: #0d1f1a !important;
+}
+
+html.light-mode .flex.flex-col p {
+  color: #1a4a3a !important;
+}
+
+/* ── Cards — Text inside cards ── */
+html.light-mode .glass-card h3,
+html.light-mode .glass-card h4,
+html.light-mode .glass-card h5 {
+  color: #0d1f1a !important;
+}
+
+html.light-mode .glass-card p,
+html.light-mode .glass-card span:not([class*="text-amber"]):not([class*="badge"]) {
+  color: #1a4a3a !important;
+}
+
+html.light-mode .glass-card .text-white {
+  color: #0d1f1a !important;
+}
+
+/* Card separator lines */
+html.light-mode .glass-card [class*="border-emerald-500"],
+html.light-mode .glass-card [class*="border-white\/10"] {
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Card footer area */
+html.light-mode .glass-card [class*="border-t"] {
+  border-top-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+/* ── Stats Section ── */
+html.light-mode .glass-card [class*="text-gradient-gold"] {
+  background: linear-gradient(135deg, #b45309 0%, #92400e 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light-mode .glass-card .text-emerald-100 {
+  color: #0d2b22 !important;
+}
+
+/* icon containers */
+html.light-mode [class*="bg-amber-500\/10"] {
+  background-color: rgba(180, 83, 9, 0.1) !important;
+}
+
+html.light-mode [class*="border-amber-500\/30"] {
+  border-color: rgba(180, 83, 9, 0.3) !important;
+}
+
+/* ── Travel Advisory Ticker ── */
+html.light-mode [class*="bg-emerald-950\/90"] {
+  background-color: #d1ede5 !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+html.light-mode [class*="bg-emerald-950\/90"] .text-amber-300 {
+  color: #b45309 !important;
+}
+
+html.light-mode [class*="bg-emerald-950\/90"] .text-white {
+  color: #0d2b22 !important;
+}
+
+html.light-mode [class*="bg-emerald-950\/90"] [class*="text-emerald-200"] {
+  color: #1a4a3a !important;
+}
+
+/* ── Place/Event card images — overlays stay dark ── */
+html.light-mode [class*="from-\[#061917\]"] {
+  /* image gradient overlays keep their dark color for readability */
+}
+
+/* ── Filter Tabs (PlacesToGo section) ── */
+html.light-mode button[class*="bg-emerald-950\/40"] {
+  background-color: rgba(230, 244, 239, 0.7) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+  color: #1a4a3a !important;
+}
+
+html.light-mode button[class*="bg-emerald-950\/40"]:hover {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  color: #0d2b22 !important;
+}
+
+/* ── Newsletter Section ── */
+html.light-mode .glass-panel h3 {
+  color: #0d1f1a !important;
+}
+
+html.light-mode .glass-panel p {
+  color: #1a4a3a !important;
+}
+
+html.light-mode .glass-panel [class*="bg-amber-500\/20"] {
+  background-color: rgba(180, 83, 9, 0.1) !important;
+}
+
+/* Success message box */
+html.light-mode [class*="bg-emerald-900\/60"] {
+  background-color: rgba(209, 237, 229, 0.9) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+html.light-mode [class*="bg-emerald-900\/60"] span,
+html.light-mode [class*="bg-emerald-900\/60"] .text-white {
+  color: #0d2b22 !important;
+}
+
+/* ── Form Inputs ── */
+html.light-mode input,
+html.light-mode select,
+html.light-mode textarea {
+  background-color: #ffffff !important;
+  color: #0d2b22 !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+html.light-mode input[class*="bg-emerald-950"] {
+  background-color: #f0fdf8 !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+  color: #0d2b22 !important;
+}
+
+html.light-mode input::placeholder,
+html.light-mode textarea::placeholder {
+  color: #6b9e8a !important;
+}
+
+html.light-mode input:focus,
+html.light-mode select:focus,
+html.light-mode textarea:focus {
+  border-color: #b45309 !important;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12) !important;
+  outline: none !important;
+}
+
+/* ── Footer ── */
+html.light-mode footer {
+  background: linear-gradient(180deg, #d1ede5 0%, #bce0d4 100%) !important;
+  color: #0d2b22 !important;
+  border-top-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+html.light-mode footer h1,
+html.light-mode footer h2,
+html.light-mode footer h3,
+html.light-mode footer h4,
+html.light-mode footer h5,
+html.light-mode footer p,
+html.light-mode footer span:not([class*="text-amber"]),
+html.light-mode footer a:not([class*="text-amber"]),
+html.light-mode footer li {
+  color: #0d2b22 !important;
+}
+
+html.light-mode footer .text-emerald-200\/70,
+html.light-mode footer .text-emerald-200\/60,
+html.light-mode footer [class*="text-emerald-200"] {
+  color: #1a5c4a !important;
+}
+
+html.light-mode footer .text-white {
+  color: #0d1f1a !important;
+}
+
+/* ── Modal / Overlay panels ── */
+html.light-mode .modal-container,
+html.light-mode [role="dialog"] {
+  background: #ffffff !important;
+  color: #0d2b22 !important;
+}
+
+html.light-mode [role="dialog"] h1,
+html.light-mode [role="dialog"] h2,
+html.light-mode [role="dialog"] h3,
+html.light-mode [role="dialog"] p,
+html.light-mode [role="dialog"] label,
+html.light-mode [role="dialog"] span:not([class*="text-amber"]):not([class*="text-rose"]) {
+  color: #0d2b22 !important;
+}
+
+/* ── Page-level section backgrounds ── */
+html.light-mode .py-20,
+html.light-mode .py-28 {
+  background-color: transparent;
+}
+
+/* ── Gradient section bg overrides ── */
+html.light-mode [class*="bg-gradient-to-b"][class*="from-\[#061917\]"],
+html.light-mode [class*="bg-gradient-to-b"][class*="from-\[#041210\]"] {
+  background: linear-gradient(to bottom, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%) !important;
+}
+
+/* ── Decorative glow blobs — tone down in light mode ── */
+html.light-mode [class*="bg-emerald-500\/5"],
+html.light-mode [class*="bg-amber-500\/5"],
+html.light-mode [class*="bg-amber-500\/10"] {
+  opacity: 0.4;
+}
+
+/* ── Swiper — light mode nav buttons ── */
+html.light-mode .swiper-button-next,
+html.light-mode .swiper-button-prev {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+  box-shadow: 0 4px 16px rgba(13, 43, 34, 0.12) !important;
+}
+
+html.light-mode .swiper-button-next:hover,
+html.light-mode .swiper-button-prev:hover {
+  background: rgba(180, 83, 9, 0.9) !important;
+  color: #ffffff !important;
+}
+
+/* ── Badges ── */
+html.light-mode [class*="badge"],
+html.light-mode .badge-gold,
+html.light-mode .badge-emerald {
+  /* Keep existing badge colors — they are fine */
+}
+
+/* ── Scrollbar ── */
+html.light-mode ::-webkit-scrollbar-track {
+  background: #e8f5f0;
+}
+
+html.light-mode ::-webkit-scrollbar-thumb {
+  background: #6db89e;
+}
+
+html.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: #b45309;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SWIPER CUSTOM STYLES (both modes)
+═══════════════════════════════════════════════════════════ */
+.swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.5) !important;
+  width: 10px !important;
+  height: 10px !important;
+  transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #f59e0b !important;
+  width: 28px !important;
+  border-radius: 6px !important;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #fbbf24 !important;
+  background: rgba(6, 25, 23, 0.6);
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: rgba(217, 119, 6, 0.8);
+  color: #ffffff !important;
+  transform: scale(1.1);
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 18px !important;
+  font-weight: bold;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CUSTOM SCROLLBAR (dark mode)
+═══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #155e54;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d97706;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ACCESSIBILITY
+═══════════════════════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:       0.01ms !important;
+    animation-iteration-count: 1     !important;
+    transition-duration:      0.01ms !important;
+    scroll-behavior:          auto   !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LENIS SMOOTH SCROLL
+═══════════════════════════════════════════════════════════ */
+html.lenis,
+html.lenis body {
+  height: auto;
+  overflow: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO BANNER — HARD LIGHT-MODE PROTECTION
+   All inline-style overlays handle the dark gradient, but this
+   ensures no accidental CSS color bleed from light mode rules
+   affects text elements inside the hero.
+═══════════════════════════════════════════════════════════ */
+.hero-banner,
+.hero-banner * {
+  /* All text and icon colors inside hero are set via inline styles.
+     Block any inherited light-mode overrides at this level. */
+}
+
+html.light-mode .hero-banner h1,
+html.light-mode .hero-banner h2,
+html.light-mode .hero-banner h3,
+html.light-mode .hero-banner p,
+html.light-mode .hero-banner span,
+html.light-mode .hero-banner label,
+html.light-mode .hero-banner button:not([class*="bg-amber"]) {
+  /* Inline styles in JSX take precedence — this just adds safety */
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+/* Hero banner image must always show — prevent opacity override */
+html.light-mode .hero-banner img {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Hero search bar inputs always dark (inline styles handle this too) */
+html.light-mode .hero-banner input,
+html.light-mode .hero-banner select {
+  background-color: rgba(255,255,255,0.07) !important;
+  border-color: rgba(255,255,255,0.15) !important;
+  color: #ffffff !important;
+}
+
+html.light-mode .hero-banner input::placeholder {
+  color: rgba(167,243,208,0.5) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO PROGRESS BAR KEYFRAME
+═══════════════════════════════════════════════════════════ */
+@keyframes heroProgress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
